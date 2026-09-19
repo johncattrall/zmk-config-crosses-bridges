@@ -329,7 +329,7 @@
      * active in ZMK, so such a child matches on EVERY layer and shadows
      * the children declared after it.
      */
-    input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_snap>, <&zip_scroll_scaler 1 2>;
+    input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_snap>, <&zip_scroll_scaler 1 3>;
 
     /* Declared first on purpose: the Mouse layer can still be active
      * (800 ms temp-layer tail) when the NumPad layer is entered, and the
@@ -359,7 +359,13 @@
      * raising System (bootloader/soft-off/reset keys) caused the entire
      * 2026-08-22 failure cascade. Keep this override here.
      */
-    input-processors = <&zip_temp_layer L_MOUSE 800>;
+    /* zip_ble_report_rate_limit throttles pointer reports only while the
+     * host transport is Bluetooth (inert on USB). Without it the right
+     * ball floods the 20-deep BLE mouse queue (each further event then
+     * blocks up to 100 ms in hog.c), and cursor lag grows until the
+     * connection is reset. The left ball already has this limiter on the
+     * split link. */
+    input-processors = <&zip_temp_layer L_MOUSE 800>, <&zip_ble_report_rate_limit>;
 
     win_resize {
         layers = <L_NUM>;
