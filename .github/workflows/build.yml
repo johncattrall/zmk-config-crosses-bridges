@@ -72,3 +72,16 @@ jobs:
             git pull --rebase
             git push
           fi
+
+  sync-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch sibling repos
+        run: |
+          git clone --depth 1 https://github.com/johncattrall/qmk-config-cheapino /tmp/cheapino
+          git clone --depth 1 https://github.com/johncattrall/keymap-ai /tmp/kai
+          pip install pyyaml
+      - name: Layout drift check against the Cheapino
+        run: |
+          python3 /tmp/kai/skills/keymap-ai/scripts/sync_keymaps.py             --zmk config/crosses.keymap             --qmk /tmp/cheapino/keymaps/john/keymap.c             --config /tmp/cheapino/sync.yaml
