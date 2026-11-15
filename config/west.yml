@@ -31,5 +31,8 @@ manifest:
     - name: zmk-input-processor-keybind
       remote: zettaface
       revision: main
+    - name: zmk-host-status
+      remote: johncattrall
+      revision: main
   self:
     path: config
