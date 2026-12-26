@@ -11,7 +11,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install keymap-drawer
         run: pipx install keymap-drawer
@@ -76,7 +76,7 @@ jobs:
   sync-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fetch sibling repos
         run: |
           git clone --depth 1 https://github.com/johncattrall/qmk-config-cheapino /tmp/cheapino
